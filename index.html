@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>MediGuard AI</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <div class="logo"><i class="fas fa-pills"></i></div>
+        <div>
+          <h1>MediGuard AI</h1>
+          <p>Your medication side-effect advisor</p>
+        </div>
+      </div>
+      <nav class="header-right">
+        <a href="#" class="btn-link">Login</a>
+        <a href="#" class="btn-link">Sign Up</a>
+      </nav>
+    </header>
+
+    <div class="progress"><div class="progress-bar"></div></div>
+
+    <form id="wizard">
+      <!-- STEP 1 -->
+      <section class="step-section" data-step="1">
+        <h2>1. Your Profile</h2>
+        <input id="name" placeholder="Name (optional)" />
+        <input id="age" type="number" placeholder="Age" required />
+        <input id="weight" type="number" placeholder="Weight (kg)" required />
+        <button type="button" id="next1">Next</button>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step-section hidden" data-step="2">
+        <h2>2. Medical History</h2>
+        <textarea
+          id="history"
+          rows="3"
+          placeholder="Conditions or medications"
+        ></textarea>
+        <div class="btn-group">
+          <button type="button" id="prev2">Back</button>
+          <button type="button" id="next2">Next</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="step-section hidden" data-step="3">
+        <h2>3. Allergies</h2>
+        <div class="checkboxes">
+          <label><input type="checkbox" name="allergy" value="Penicillin" /> Penicillin</label>
+          <label><input type="checkbox" name="allergy" value="NSAIDs" /> NSAIDs (Ibuprofen, Aspirin)</label>
+          <label><input type="checkbox" name="allergy" value="Sulfa" /> Sulfa Drugs</label>
+          <label><input type="checkbox" name="allergy" value="Latex" /> Latex</label>
+          <label>
+            <input type="checkbox" name="allergy" value="Other" id="allergy-other-checkbox" />
+            Other
+          </label>
+        </div>
+        <textarea
+          id="allergy-other"
+          class="hidden"
+          rows="2"
+          placeholder="Please specify other allergies"
+        ></textarea>
+        <div class="btn-group">
+          <button type="button" id="prev3">Back</button>
+          <button type="button" id="next3">Next</button>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="step-section hidden" data-step="4">
+        <h2>4. Medication</h2>
+        <input
+          id="medicine"
+          placeholder="Which medication?"
+          required
+        />
+        <div class="btn-group">
+          <button type="button" id="prev4">Back</button>
+          <button type="button" id="analyze">Analyze</button>
+        </div>
+      </section>
+    </form>
+
+    <!-- RESULTS -->
+    <div id="results" class="results hidden">
+      <div id="profile-card" class="card profile-card hidden"></div>
+      <h2><i class="fas fa-heartbeat"></i> Analysis</h2>
+      <div class="card">
+        <h3>Common Side Effects</h3>
+        <ul id="list-se"></ul>
+      </div>
+      <div class="card">
+        <h3>Prevention Strategies</h3>
+        <ul id="list-prev"></ul>
+      </div>
+      <div class="card">
+        <h3>When to See a Doctor</h3>
+        <ul id="list-doc"></ul>
+      </div>
+      <button id="restart">New Analysis</button>
+    </div>
+
+    <footer class="footer">
+      © 2025 MediGuard AI | <a href="#">Privacy</a> • <a href="#">Terms</a>
+    </footer>
+  </div>
+</body>
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
